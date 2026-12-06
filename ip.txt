@@ -1,1 +1,58 @@
+Infix to postfix
+
+#include <stdio.h>
+#include <ctype.h>
+int prec(char c) {
+if (c == '^') return 3;
+if (c == '*' || c == '/') return 2;
+if (c == '+' || c == '-') return 1;
+return 0;
+}
+int main() {
+char exp[100], stack[100], result[100];
+int top = -1, k = 0, i;
+if (scanf("%99s", exp) != 1) {
+printf("invalid input");
+return 0;
+}
+for (i = 0; exp[i] != '\0'; i++) {
+char c = exp[i];
+if (isalnum(c)) {
+result[k++] = c;
+}
+else if (c == '(') {
+stack[++top] = c;
+}
+else if (c == ')') {
+while (top >= 0 && stack[top] != '(')
+result[k++] = stack[top--];
+if (top < 0) {
+printf("invalid expression");
+return 0;
+}
+top--;
+}
+else if (prec(c) > 0) {
+while (top >= 0 && stack[top] != '(' &&
+(prec(stack[top]) > prec(c) ||
+(prec(stack[top]) == prec(c) && c != '^')))
+result[k++] = stack[top--];
+stack[++top] = c;
+}
+else {
+printf("invalid input");
+return 0;
+}
+}
+while (top >= 0) {
+if (stack[top] == '(') {
+printf("invalid expression");
+return 0;
+}
+result[k++] = stack[top--];
+}
+result[k] = '\0';
+printf("%s", result);
+return 0;
+}
 
