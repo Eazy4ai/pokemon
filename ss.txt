@@ -1,1 +1,31 @@
-
+Stack :-
+#include <stdio.h>
+int main() {
+int stack[100], top = -1;
+int n, choice, value;
+if (scanf("%d", &n) != 1) {
+printf("invalid input");
+return 0;
+}
+for (int i = 0; i < n; i++) {
+scanf("%d", &choice);
+if (choice == 1) {
+scanf("%d", &value);
+stack[++top] = value;
+} else if (choice == 2) {
+if (top >= 0)
+top--;
+}
+}
+printf("[");
+for (int i = 0; i <= top; i++) {
+printf("%d", stack[i]);
+if (i < top) printf(", ");
+}
+printf("]\n");
+if (top >= 0)
+printf("%d", stack[top]);
+else
+printf("stack is empty");
+return 0;
+}
