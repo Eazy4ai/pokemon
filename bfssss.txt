@@ -1,0 +1,37 @@
+BFS:-
+#include <stdio.h>
+int g[20][20];
+int visited[20];
+int q[20];
+int n;
+int main() {
+int e;
+if (scanf("%d %d", &n, &e) != 2) {
+printf("invalid input");
+return 0;
+}
+int i, u, v;
+for (i = 0; i < e; i++) {
+scanf("%d %d", &u, &v);
+g[u][v] = 1;
+g[v][u] = 1;
+}
+int front = 0, rear = 0;
+q[rear] = 0;
+rear++;
+visited[0] = 1;
+while (front < rear) {
+int curr = q[front];
+front++;
+printf("%d ", curr);
+for (i = 0; i < n; i++) {
+if (g[curr][i] == 1 && visited[i] == 0) {
+visited[i] = 1;
+q[rear] = i;
+rear++;
+}
+}
+}
+printf("\n");
+return 0;
+}
